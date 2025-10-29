@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Discover Apple's innovative products including iPhone, Mac, iPad, and more. Experience cutting-edge technology with premium design and performance.">
+    <meta name="keywords" content="Apple, iPhone, Mac, iPad, technology, innovation, premium, electronics">
+    <meta name="author" content="Apple Inspired.">
+    <meta name="robots" content="index, follow">
+    <title>Apple - Inspired Support</title>
+
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Preload critical resources -->
+    <link rel="preload"
+        href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" as="style">
+    <link rel="preload" href="images/DarkLogo-light-theme.png" as="image">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="shortcut icon" href="images/DarkLogo-light-theme.png" type="image/x-icon">
+    <script src="js/jquery-3.7.1.min.js" defer></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary-color: #000;
+            --secondary-color: #fff;
+            --accent-color: #0071e3;
+            --text-color: #1d1d1f;
+            --light-gray: #f5f5f7;
+            --medium-gray: #d2d2d7;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-color);
+            background-color: var(--secondary-color);
+            overflow-x: hidden;
+            line-height: 1.47059;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 12px 0;
+            transition: var(--transition);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 20px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .logo:hover img {
+            transform: scale(1.05);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            position: relative;
+            transition: var(--transition);
+            padding: 5px 0;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Menu Toggle Button */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 18px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Support Header */
+        .support-header {
+            margin-top: 48px;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f5f5f7, #ffffff);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .support-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 113, 227, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .support-header h1 {
+            font-size: 64px;
+            font-weight: 700;
+            letter-spacing: -0.005em;
+            margin-bottom: 40px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .product-icons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .product-icons a {
+            text-decoration: none;
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .product-icons a:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-icons div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            border-radius: 16px;
+            background-color: rgba(255, 255, 255, 0.7);
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            width: 120px;
+        }
+
+        .product-icons div:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .product-icons img {
+            height: 60px;
+            width: auto;
+            margin-bottom: 10px;
+        }
+
+        .product-icons p {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Quick Help Links */
+        .quick-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 60px 20px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .quick-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            width: 300px;
+        }
+
+        .support-card {
+            background-color: var(--light-gray);
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .support-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .support-card svg {
+            width: 50px;
+            height: 50px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .support-card p {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        /* Support Search */
+        .support-search {
+            padding: 60px 20px;
+            background-color: var(--light-gray);
+            text-align: center;
+        }
+
+        .support-search h2 {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .support-search input {
+            width: 100%;
+            max-width: 600px;
+            padding: 16px 24px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 980px;
+            font-size: 17px;
+            font-family: inherit;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .support-search input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.2);
+        }
+
+        /* Join Us Button */
+        .join-us-section {
+            padding: 60px 20px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .join-us-section h2 {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .join-us-section p {
+            font-size: 21px;
+            margin-bottom: 30px;
+            color: var(--text-color);
+            opacity: 0.85;
+        }
+
+        .join-us-button {
+            padding: 15px 30px;
+            background-color: var(--accent-color);
+            color: var(--secondary-color);
+            border: none;
+            border-radius: 980px;
+            font-size: 17px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .join-us-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .join-us-button:hover::before {
+            left: 100%;
+        }
+
+        .join-us-button:hover {
+            background-color: #0077ed;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 113, 227, 0.4);
+        }
+
+        /* Footer Styles */
+        .apple-footer {
+            background-color: var(--light-gray);
+            border-radius: 20px 20px 0 0;
+            margin-top: 60px;
+            padding: 40px 0 20px;
+        }
+
+        .footer-top {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 12px;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            border-top: 1px solid var(--medium-gray);
+            padding-top: 20px;
+        }
+
+        .footer-bottom p {
+            font-size: 12px;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .footer-bottom a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .legal {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .legal p {
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .legal-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .legal-links a {
+            font-size: 12px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .legal-links a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--secondary-color);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--hover-shadow);
+            position: relative;
+            animation: modalFadeIn 0.3s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 20px 30px;
+            border-bottom: 1px solid var(--medium-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0;
+            text-align: left;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: var(--transition);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+            color: var(--accent-color);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--accent-color);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .form-footer {
+            padding: 20px 30px;
+            border-top: 1px solid var(--medium-gray);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--secondary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #0077ed;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--medium-gray);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .success-message {
+            display: none;
+            padding: 15px;
+            background-color: #d4edda;
+            color: #155724;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Dark mode styles */
+        body.dark-mode {
+            --primary-color: #f5f5f7;
+            --secondary-color: #000;
+            --text-color: #f5f5f7;
+            --light-gray: #1d1d1f;
+            --medium-gray: #424245;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --hover-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        body.dark-mode header {
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-mode nav ul li a {
+            color: var(--primary-color);
+        }
+
+        body.dark-mode nav ul li a::after {
+            background-color: var(--primary-color);
+        }
+
+        body.dark-mode .support-header {
+            background: linear-gradient(135deg, #1d1d1f, #000);
+        }
+
+        body.dark-mode .support-header::before {
+            background: radial-gradient(circle, rgba(0, 113, 227, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+        }
+
+        body.dark-mode .support-header h1 {
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        body.dark-mode .product-icons div {
+            background-color: rgba(29, 29, 31, 0.7);
+        }
+
+        body.dark-mode .product-icons div:hover {
+            background-color: rgba(45, 45, 47, 0.9);
+        }
+
+        body.dark-mode .support-card {
+            background-color: #2d2d2d;
+        }
+
+        body.dark-mode .support-search {
+            background-color: #1d1d1f;
+        }
+
+        body.dark-mode .support-search input {
+            background-color: #2d2d2d;
+            border-color: #424245;
+            color: var(--primary-color);
+        }
+
+        body.dark-mode .apple-footer {
+            background-color: #1d1d1f;
+        }
+
+        body.dark-mode .footer-column h4,
+        body.dark-mode .footer-bottom p,
+        body.dark-mode .legal p {
+            color: var(--primary-color);
+        }
+
+        body.dark-mode .footer-column ul li a,
+        body.dark-mode .legal-links a {
+            color: var(--primary-color);
+        }
+
+        body.dark-mode .footer-bottom {
+            border-top-color: var(--medium-gray);
+        }
+
+        body.dark-mode .modal-content {
+            background-color: #1d1d1f;
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group select,
+        body.dark-mode .form-group textarea {
+            background-color: #2d2d2d;
+            border-color: #424245;
+            color: var(--primary-color);
+        }
+
+        body.dark-mode .success-message {
+            background-color: #155724;
+            color: #d4edda;
+        }
+
+        /* Dark mode toggle button */
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: var(--card-shadow);
+            z-index: 999;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: var(--hover-shadow);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .support-header h1 {
+                font-size: 56px;
+            }
+
+            .quick-links {
+                gap: 20px;
+            }
+
+            .support-search h2 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav ul {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background-color: rgba(255, 255, 255, 0.95);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                z-index: 999;
+                padding: 0;
+                gap: 20px;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            body.dark-mode nav ul {
+                background-color: rgba(29, 29, 31, 0.95);
+            }
+
+            nav ul li a {
+                font-size: 18px;
+                padding: 10px 0;
+            }
+
+            .support-header {
+                padding: 60px 20px;
+            }
+
+            .support-header h1 {
+                font-size: 42px;
+            }
+
+            .product-icons {
+                gap: 15px;
+            }
+
+            .product-icons div {
+                width: 100px;
+                padding: 15px;
+            }
+
+            .product-icons img {
+                height: 50px;
+            }
+
+            .quick-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .quick-links a {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .footer-top {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .legal {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .support-header h1 {
+                font-size: 36px;
+            }
+
+            .support-search h2 {
+                font-size: 28px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+
+            .theme-toggle {
+                width: 45px;
+                height: 45px;
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+
+            .modal-header,
+            .modal-body,
+            .form-footer {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" aria-label="Apple homepage">
+                    <img id="theme-logo" src="images/DarkLogo-light-theme.png"
+                        data-dark="images/WhiteLogo-dark-theme.png" data-light="images/DarkLogo-light-theme.png"
+                        alt="Apple logo">
+                </a>
+            </div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="product.html">Products</a></li>
+                    <li><a href="support.html">Support</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Support Header -->
+    <section class="support-header">
+        <div class="container">
+            <h1>Apple Support</h1>
+        </div>
+        <div class="product-icons">
+            <a href="#">
+                <div><img src="images/iphone_blue.png" alt="iPhone">
+                    <p>iPhone</p>
+                </div>
+            </a>
+            <a href="#">
+                <div><img src="images/apple-imac.png" alt="Mac">
+                    <p>Mac</p>
+                </div>
+            </a>
+            <a href="#">
+                <div><img src="images/ipad_air.png" alt="iPad Air">
+                    <p>iPad Air</p>
+                </div>
+            </a>
+            <a href="#">
+                <div><img src="images/airtag.png" alt="Airtag">
+                    <p>Airtag</p>
+                </div>
+            </a>
+            <a href="#">
+                <div><img src="images/apple-watch_lineup.png" alt="iWatch">
+                    <p>iWatch</p>
+                </div>
+            </a>
+            <a href="#">
+                <div><img src="images/VisionPro.png" alt="Vision-Pro">
+                    <p>Vision Pro</p>
+                </div>
+            </a>
+            <a href="#">
+                <div><img src="images/AirPods_product.png" alt="AirPods">
+                    <p>AirPods</p>
+                </div>
+            </a>
+            <a href="#">
+                <div><img src="images\iTV_support.png" alt="Apple-TV">
+                    <p>TV</p>
+                </div>
+            </a>
+            <a href="#">
+                <div><img src="images/homepods.png" alt="HomePods">
+                    <p>HomePods</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Quick Help Links -->
+    <section class="quick-links">
+        <a href="#">
+            <div class="support-card">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z" />
+                </svg>
+
+                <p>Apple Support and Repair</p>
+            </div>
+        </a>
+        <a href="#">
+            <div class="support-card">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+                </svg>
+
+                <p>Forgot Apple Account Password</p>
+            </div>
+        </a>
+        <a href="#">
+            <div class="support-card">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
+                </svg>
+
+                <p>Billing and Subscriptions</p>
+            </div>
+        </a>
+    </section>
+
+    <!-- Join Us Section -->
+    <section class="join-us-section">
+        <h2>Join Our Support Team</h2>
+        <p>We're looking for talented individuals to help us provide world-class support to our customers.</p>
+        <button class="join-us-button" id="joinUsBtn">Join Now</button>
+    </section>
+
+    <!-- Search -->
+    <section class="support-search">
+        <div class="container">
+            <h2>Search for more topics</h2>
+            <input type="text" placeholder="Search Support..." />
+        </div>
+    </section>
+
+    <!--Footer-->
+    <footer class="apple-footer">
+        <div class="footer-top">
+            <div class="footer-column">
+                <h4>Shop and Learn</h4>
+                <ul>
+                    <li><a href="#">Store</a></li>
+                    <li><a href="#">Mac</a></li>
+                    <li><a href="#">iPad</a></li>
+                    <li><a href="#">iPhone</a></li>
+                    <li><a href="#">Watch</a></li>
+                    <li><a href="#">Vision</a></li>
+                    <li><a href="#">AirPods</a></li>
+                    <li><a href="#">TV & Home</a></li>
+                    <li><a href="#">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Apple Music</a></li>
+                    <li><a href="#">Apple TV+</a></li>
+                    <li><a href="#">Apple Fitness+</a></li>
+                    <li><a href="#">Apple News+</a></li>
+                    <li><a href="#">Apple Arcade</a></li>
+                    <li><a href="#">iCloud</a></li>
+                    <li><a href="#">Apple One</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Apple Store</h4>
+                <ul>
+                    <li><a href="#">Find a Store</a></li>
+                    <li><a href="#">Genius Bar</a></li>
+                    <li><a href="#">Today at Apple</a></li>
+                    <li><a href="#">Apple Camp</a></li>
+                    <li><a href="#">Ways to Buy</a></li>
+                    <li><a href="#">Recycling</a></li>
+                    <li><a href="#">Order Status</a></li>
+                    <li><a href="#">Shopping Help</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>For Business</h4>
+                <ul>
+                    <li><a href="#">Apple and Business</a></li>
+                    <li><a href="#">Shop for Business</a></li>
+                </ul>
+                <h4>For Education</h4>
+                <ul>
+                    <li><a href="#">Apple and Education</a></li>
+                    <li><a href="#">Shop for Education</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>About Apple</h4>
+                <ul>
+                    <li><a href="#">Newsroom</a></li>
+                    <li><a href="#">Apple Leadership</a></li>
+                    <li><a href="#">Career Opportunities</a></li>
+                    <li><a href="#">Investors</a></li>
+                    <li><a href="#">Ethics & Compliance</a></li>
+                    <li><a href="#">Events</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>More ways to shop: <a href="#">Find an Apple Store</a> or <a href="#">other retailer</a> near you. Or
+                call 000-000-0000.</p>
+            <div class="legal">
+                <p>Copyright © 2025 <a href="https://www.apple.com">Apple Inc.</a> All rights reserved.</p>
+                <div class="legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Sales and Refunds</a>
+                    <a href="#">Legal</a>
+                    <a href="#">Site Map</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Join Us Modal -->
+    <div id="joinModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Join Our Support Team</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="success-message" id="successMessage">
+                    Thank you for your application! We'll be in touch soon.
+                </div>
+                <form id="joinForm">
+                    <div class="form-section">
+                        <h4>Personal Information</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Work Information</h4>
+                        <div class="form-group">
+                            <label for="position">Position You're Applying For</label>
+                            <select id="position" name="position" required>
+                                <option value="">Select a position</option>
+                                <option value="technical-support">Technical Support Specialist</option>
+                                <option value="customer-service">Customer Service Representative</option>
+                                <option value="genius-bar">Genius Bar Technician</option>
+                                <option value="product-specialist">Product Specialist</option>
+                                <option value="support-engineer">Support Engineer</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="experience">Years of Experience</label>
+                            <select id="experience" name="experience" required>
+                                <option value="">Select experience level</option>
+                                <option value="0-2">0-2 years</option>
+                                <option value="3-5">3-5 years</option>
+                                <option value="6-10">6-10 years</option>
+                                <option value="10+">10+ years</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="skills">Key Skills (comma separated)</label>
+                            <input type="text" id="skills" name="skills"
+                                placeholder="e.g., Technical Support, Customer Service, Troubleshooting">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>About You</h4>
+                        <div class="form-group">
+                            <label for="description">Short Description</label>
+                            <textarea id="description" name="description"
+                                placeholder="Tell us a bit about yourself and why you'd like to join Apple's support team..."
+                                required></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="form-footer">
+                <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary" form="joinForm">Submit Application</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/custom-script.js"></script>
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('#navMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const icon = themeToggle.querySelector('i');
+        const themeLogo = document.getElementById('theme-logo');
+
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            body.classList.add('dark-mode');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+            themeLogo.src = themeLogo.dataset.dark;
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+
+            if (body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+                themeLogo.src = themeLogo.dataset.dark;
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+                themeLogo.src = themeLogo.dataset.light;
+            }
+        });
+
+        // Modal functionality
+        const joinUsBtn = document.getElementById('joinUsBtn');
+        const joinModal = document.getElementById('joinModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const joinForm = document.getElementById('joinForm');
+        const successMessage = document.getElementById('successMessage');
+
+        joinUsBtn.addEventListener('click', () => {
+            joinModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeModal.addEventListener('click', () => {
+            joinModal.style.display = 'none';
+            document.body.style.overflow = '';
+        });
+
+        cancelBtn.addEventListener('click', () => {
+            joinModal.style.display = 'none';
+            document.body.style.overflow = '';
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === joinModal) {
+                joinModal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Handle form submission
+        joinForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(joinForm);
+            const data = {};
+
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+
+            console.log('Form submitted with data:', data);
+
+            successMessage.style.display = 'block';
+
+            joinForm.reset();
+
+            setTimeout(() => {
+                joinModal.style.display = 'none';
+                document.body.style.overflow = '';
+                successMessage.style.display = 'none';
+            }, 3000);
+        });
+    </script>
+</body>
+
+</html>
